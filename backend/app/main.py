@@ -55,9 +55,9 @@ class RecommendationRequest(BaseModel):
 @app.get("/api/info")
 def root():
     return {
-        "project": "Hybrid Ecommerce Recommendation Model - V2",
-        "model_architecture": "LightGCN (Graph Collaborative Filtering) + SASRec (Self-Attentive Transformer)",
-        "version": "2.0.0",
+        "project": "Two-Stage Multi-Tower + GBDT E-Commerce Recommender",
+        "model_architecture": "LightGCN + SASRec-InfoNCE Candidate Retrieval + Regularized GBDT Reranking (UI Demo Engine: Hybrid V2)",
+        "version": "2.1.0",
         "status": "online",
         "endpoints": {
             "catalog": "/api/products",
@@ -247,12 +247,14 @@ def get_architecture():
 def get_benchmark_metrics():
     return {
         "protocol": {
-            "dataset": "H&M Personalized Fashion Dataset (891,329 validation interactions)",
-            "warm_start_eval_users": 173203,
+            "dataset": "H&M Personalized Fashion Dataset (April 2020 Test Partition)",
+            "warm_start_eval_users": 156787,
+            "cold_start_eval_users": 33305,
             "training_users": 778421,
             "catalogue_items": 74541,
             "eval_cutoff": "Top 10 and Top 20"
         },
+        "paper_final_audit": EVAL_SUMMARY.get("paper_final_audit", {}),
         "metrics": EVAL_SUMMARY.get("validation_metrics", {}),
         "efficiency": EVAL_SUMMARY.get("efficiency", {}),
         "training_history": EVAL_SUMMARY.get("training_history", []),
